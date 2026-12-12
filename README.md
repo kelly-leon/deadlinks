@@ -9,14 +9,6 @@ Broken links in your README look unprofessional. Manually checking them is tedio
 `deadlinks` scans your entire repo, extracts every URL, and pings them concurrently. 
 ## Use in GitHub Actions (CI)
 
-Add this step to your `.github/workflows/ci.yml` to automatically fail PRs that contain dead links:
-
-```yaml
-- name: Check for dead links
-  run: |
-    go install github.com/kelly-leon/deadlinks@latest
-    deadlinks --ci
-
 ## Install
     go install github.com/kelly-leon/deadlinks@latest
 
@@ -24,3 +16,11 @@ Add this step to your `.github/workflows/ci.yml` to automatically fail PRs that 
     deadlinks              # Scan current directory
     deadlinks --root ./docs # Scan specific folder
     deadlinks --ci         # Exit 1 if any dead links are found (CI mode)
+
+Add this step to your `.github/workflows/ci.yml` to automatically fail PRs that contain dead links:
+
+```yaml
+- name: Check for dead links
+  run: |
+    go install github.com/kelly-leon/deadlinks@latest
+    deadlinks --ci
